@@ -1,0 +1,114 @@
+/* Arunika Stats — indigo ink on warm paper, amber sunrise accent. */
+:root {
+  --ink: #17222e;
+  --muted: #46586a;
+  --bg: #f6f3ea;
+  --panel: #fffef9;
+  --edge: #ddd5bf;
+  --navy: #1d3a5f;
+  --navy-deep: #12263f;
+  --gold: #c77f0a;
+  --gold-pale: #fbeed3;
+  --brick: #a83c28;
+  --leaf: #177245;
+  --curve: 10px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.55 Georgia, "Times New Roman", serif;
+}
+.inner { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+h1, h2, h3 { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; line-height: 1.25; }
+h1 { font-size: 2rem; margin: .15em 0 .3em; }
+h2 { font-size: 1.3rem; margin: 1.5em 0 .5em; padding-bottom: .22em; border-bottom: 3px solid var(--gold); }
+h3 { font-size: 1.02rem; margin: 1.1em 0 .4em; }
+p { margin: .5em 0; }
+a { color: var(--navy); }
+.mini { color: var(--muted); font-size: .85rem; }
+
+/* Header */
+.mast { background: var(--navy-deep); color: #fff; position: sticky; top: 0; z-index: 10; }
+.mast-row { display: flex; align-items: center; gap: 14px; min-height: 54px; }
+.logo { color: #fff; text-decoration: none; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 1.25rem; display: flex; align-items: center; gap: 9px; }
+.logo strong { color: #f6b73c; font-weight: 800; }
+.dot { width: 24px; height: 24px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 35% 35%, #ffe08a, #e89b0c 55%, var(--brick)); }
+.sitenav { margin-left: auto; display: flex; gap: 3px; flex-wrap: wrap; }
+.sitenav a { color: #cfdfef; text-decoration: none; font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: .93rem; padding: 7px 10px; border-radius: 7px; }
+.sitenav a:hover { background: rgba(255,255,255,.13); color: #fff; }
+.sitenav a.on { background: var(--gold); color: #fff; }
+.menu-btn { display: none; margin-left: auto; background: var(--gold); color: #fff; border: 0; border-radius: 7px; padding: 7px 13px; font-size: 1rem; cursor: pointer; }
+
+/* Banner */
+.banner { background: linear-gradient(120deg, var(--navy-deep), var(--navy) 58%, #2a5a7d); color: #fff; border-radius: 0 0 var(--curve) var(--curve); padding: 26px 22px 22px; margin-bottom: 18px; }
+.banner h1 { color: #fff; font-size: 2.1rem; }
+.banner p { color: #d5e4f2; max-width: 60ch; }
+.banner .standfirst { font-size: 1.1rem; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 15px 0; }
+.stat { background: var(--panel); border: 1px solid var(--edge); border-radius: var(--curve); padding: 15px 17px; }
+.stat .lab { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.stat .num { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-size: 1.95rem; font-weight: 800; color: var(--navy-deep); line-height: 1.15; margin: 3px 0 1px; }
+.stat .num small { font-size: .95rem; font-weight: 600; color: var(--muted); }
+.stat .det { font-size: .9rem; color: var(--muted); }
+.stat.warm { background: var(--gold-pale); border-color: #ecc878; }
+
+/* Toolbar */
+.toolbar { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--curve); padding: 11px 13px; margin: 13px 0; }
+.toolbar label { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; font-weight: 700; font-size: .93rem; }
+.toolbar select, .toolbar input[type="search"] { font: inherit; padding: 7px 9px; border: 1px solid #b3a888; border-radius: 7px; background: #fff; color: var(--ink); }
+.toolbar input[type="search"] { min-width: 190px; }
+.chips { display: flex; gap: 7px; flex-wrap: wrap; }
+.chip { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: .9rem; }
+.chip.on { background: var(--navy); color: #fff; }
+
+/* Panels + charts */
+.panel { background: var(--panel); border: 1px solid var(--edge); border-radius: var(--curve); padding: 15px 17px; margin: 15px 0; }
+.panel h3 { margin-top: 0; }
+.panel svg { width: 100%; height: auto; display: block; }
+.panel .stick { fill: var(--navy); }
+.panel .stick.alt { fill: var(--gold); }
+.panel .stick.bad { fill: var(--brick); }
+.panel text { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; fill: var(--ink); }
+.panel .rule { stroke: #e6dfcb; stroke-width: 1; }
+.panel .base { stroke: #b3a888; stroke-width: 1; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.pair .panel { margin: 0; }
+
+/* Tables */
+.tbl-scroll { overflow-x: auto; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--curve); }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--edge); font-size: .93rem; }
+th { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; background: var(--navy-deep); color: #fff; white-space: nowrap; }
+th button { all: unset; cursor: pointer; color: #fff; font-weight: 700; }
+th button:hover { text-decoration: underline; }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: #fbf3da; }
+tfoot td { font-weight: 700; background: var(--gold-pale); }
+
+/* Notes */
+.tip { background: #e9f1f6; border-left: 5px solid var(--navy); border-radius: 0 var(--curve) var(--curve) 0; padding: 11px 15px; margin: 15px 0; }
+.srcbox { background: var(--panel); border: 1px dashed #b3a888; border-radius: var(--curve); padding: 11px 15px; margin: 15px 0; }
+.foot { margin-top: 38px; padding: 20px 0 28px; background: var(--navy-deep); color: #c9dcec; font-size: .88rem; }
+.foot strong { color: #fff; }
+.none { padding: 24px; text-align: center; color: var(--muted); }
+
+/* Phone */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  h1, .banner h1 { font-size: 1.55rem; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .pair { grid-template-columns: 1fr; }
+  .menu-btn { display: block; }
+  .sitenav { display: none; flex-basis: 100%; flex-direction: column; padding-bottom: 9px; }
+  .sitenav.open { display: flex; }
+  .mast-row { flex-wrap: wrap; padding-top: 5px; padding-bottom: 5px; }
+  .stat .num { font-size: 1.5rem; }
+  .toolbar input[type="search"] { min-width: 0; flex: 1; }
+}
+@media (max-width: 420px) {
+  .stats { grid-template-columns: 1fr; }
+}
