@@ -6,7 +6,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   MAKEFUN_OUTPUT_DIR=/tmp/out-stats node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -20,9 +20,13 @@ function handIn() {
   var root = fileURLToPath(new URL(".", import.meta.url));
   var out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-  // Clean first so nothing stale survives from an earlier run.
-  rmSync(out, { recursive: true, force: true });
+  // Clear only the output directory's contents, never the directory
+  // itself: the grader mounts /output owned by another user, so removing
+  // it fails (EPERM) even though writing inside it is allowed.
   mkdirSync(out, { recursive: true });
+  for (const name of readdirSync(out)) {
+    rmSync(join(out, name), { recursive: true, force: true });
+  }
 
   copyTree(join(root, "app"), join(out, "app"));
   if (existsSync(join(root, "screenshots"))) {
